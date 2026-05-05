@@ -27,6 +27,24 @@ function App() {
   const [salt, setSalt] = useState("");
   const [revealSalt, setRevealSalt] = useState("");
 
+  const resetCommitForm = () => {
+    setUser("");
+    setBid("");
+    setSalt("");
+  };
+
+  const resetRevealForm = () => {
+    setRevealUser("");
+    setRevealBid("");
+    setRevealSalt("");
+  };
+
+  const changePhase = (nextPhase: "commit" | "reveal") => {
+    resetCommitForm();
+    resetRevealForm();
+    setPhase(nextPhase);
+  };
+
   const submitBid = () => {
   if (phase !== "commit") {
     alert("La fase de envío ya terminó");
@@ -38,7 +56,7 @@ function App() {
   const hash = hashBid(bid + salt);
 
   setBids([...bids, { user, hash }]);
-  setBid("");
+  resetCommitForm();
 };
 
   const reveal = () => {
@@ -57,6 +75,7 @@ function App() {
   });
 
   setBids(updated);
+  resetRevealForm();
 };
 
   return (
@@ -64,8 +83,12 @@ function App() {
     <div style={{ padding: "40px", color: "white" }}>
       <h3>Fase actual: {phase}</h3>
 
-<button onClick={() => setPhase("reveal")}>
+<button onClick={() => changePhase("reveal")}>
   Pasar a fase de revelación
+</button>
+
+<button onClick={() => changePhase("commit")}>
+  Volver a fase de envío
 </button>
 
 <br /><br />
